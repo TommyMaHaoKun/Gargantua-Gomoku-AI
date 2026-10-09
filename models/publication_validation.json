@@ -1,0 +1,19 @@
+{
+  "model_hash_verified": true,
+  "python_syntax_files": 191,
+  "first_move_legal": true,
+  "midgame_legal": true,
+  "midgame_debug": {
+    "simulations": 100,
+    "reason": "time_limited_puct",
+    "seconds": 3.7181509000074584,
+    "peak_rss_kib": 0,
+    "backend": "numpy-fp32",
+    "model": "bz15-g16",
+    "input_vcf": false,
+    "model_sha256": "45e4bc77f4f39f270e7ebb0a1b3e5244fe3cad0a944e976aceb1744fff81e60c",
+    "max_simulations": 256,
+    "total_seconds": 3.8254864999908023
+  },
+  "scope": "Publication packaging/inference smoke check; not new strength evaluation"
+}

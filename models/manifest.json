@@ -1,0 +1,14 @@
+[
+  {
+    "path": "models/gargantua_bz15_g16.bin",
+    "bytes": 26035755,
+    "sha256": "45e4bc77f4f39f270e7ebb0a1b3e5244fe3cad0a944e976aceb1744fff81e60c",
+    "role": "retained g16 (15x15)"
+  },
+  {
+    "path": "alphazero_training/latest.pt",
+    "bytes": 26465757,
+    "sha256": "5e25cd5731084f1ca4e2eee9c7b20b2ea20f2719d4c51923a30f39567efcd49c",
+    "role": "legacy Python desktop model (different architecture)"
+  }
+]
