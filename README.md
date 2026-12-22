@@ -62,4 +62,4 @@ This is a clean source/model snapshot, not the private development Git history. 
 
 ## Attribution and usage rights
 
-Public visibility does not by itself grant a new open-source license for original project code or weights. Existing copyright and attribution notices remain in effect. See [`NOTICE.md`](NOTICE.md). Third-party code retains its own licenses in `native/KataGomo` and `developer/licenses`.
+Original project code, documentation and model weights published in this repository are licensed under [MITNC-1.0](LICENSE). See [`NOTICE.md`](NOTICE.md). Third-party code retains its own licenses in `native/KataGomo` and `developer/licenses`.
