@@ -1,5 +1,6 @@
 * text=auto
 *.bin binary
+*.bin.lz4 binary
 *.pt binary
 *.bmp binary
 *.png binary

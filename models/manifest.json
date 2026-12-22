@@ -10,5 +10,12 @@
     "bytes": 26465757,
     "sha256": "5e25cd5731084f1ca4e2eee9c7b20b2ea20f2719d4c51923a30f39567efcd49c",
     "role": "legacy Python desktop model (different architecture)"
+  },
+  {
+    "path": "models/r7_v11/gargantua-ecca39584dd8e48eab6e9caa83847ef6f4b3028dd4b3148715545adc64566ee3.bin.lz4",
+    "bytes": 10312429,
+    "sha256": "ecca39584dd8e48eab6e9caa83847ef6f4b3028dd4b3148715545adc64566ee3",
+    "role": "Gargantua_R7_15 v11 Botzone competition evaluator (15x15 freestyle, Mix9svq)",
+    "botzone_version_id": "6b027f4736b19c237a46a9c5"
   }
 ]

@@ -4,7 +4,9 @@ Policy/value neural networks, Monte Carlo Tree Search, self-play training and de
 
 ## 中文说明
 
-本仓库公开项目代码与模型。推荐的15路模型是 **bz15-g16**，与2026年10月5日上传Botzone的第16代权重一致；它不是旧训练谱系的Gen16。
+本仓库提供两套 15×15 五子棋模型。**Gargantua_R7_15 v11** 是 2026 年 11 月 22 日的 Botzone 正式比赛版评估网络。**bz15-g16** 是 2026 年 10 月 5 日上传 Botzone 的第 16 代 MCTS 模型，仍由 `tools/run_botzone.py` 默认加载。
+
+- [`models/r7_v11/`](models/r7_v11/)：v11 的 Mix9svq 权重和配套 NumPy 推理模块。
 
 - `models/gargantua_bz15_g16.bin`：第16代原生导出权重，约26 MB，已校验SHA-256。
 - `botzone/`：对应的NumPy FP32推理和限时MCTS适配器。
@@ -13,6 +15,20 @@ Policy/value neural networks, Monte Carlo Tree Search, self-play training and de
 - `native/KataGomo/`：所用KataGomo基础源码归档，保留原许可证；上游快照44dbaa4375f724b0de68e9f70bb497e1b5b7eb6a。
 - `research/botzone_20261004/`：2026年10月实验训练/评测控制器和原生适配源码。历史研究脚本需要原实验数据、配置与审批文件，并非一键复训包。
 - `release/`、`online/`：历史打包及服务端代码模板；部署地址已替换为示例，需自行配置服务及运行资源。
+
+### 运行 v11 评估网络
+
+在仓库根目录安装 NumPy 后，运行以下 Python 示例。落子按时间顺序传入，坐标 `(x, y)` 从 0 开始。输出为 15×15 的策略分数和当前行棋方的胜、负、和概率。比赛引擎还会执行原生搜索，此处仅运行网络推理。
+
+```python
+from pathlib import Path
+from models.r7_v11.head1_numpy import MODEL_SHA256, Mix9Head1
+
+weights = Path("models/r7_v11") / f"gargantua-{MODEL_SHA256}.bin.lz4"
+model = Mix9Head1(weights)
+policy, probabilities = model.moves([(7, 7), (6, 6)])
+print(policy.shape, probabilities)
+```
 
 ### 运行第16代（无需GPU，仅推理）
 
@@ -56,10 +72,12 @@ python "Gomoku AI player V1.0.py"
 
 ## English overview
 
-The primary included model is **bz15-g16**, a retained 15×15 model with a NumPy inference / timed MCTS Botzone adapter. Run `python tools/run_botzone.py --opening` after installing `requirements.txt`. The 19×19 Pygame application uses a separate legacy PyTorch checkpoint. Native UI runtimes and historical cloud jobs require additional build resources and configuration.
+[Gargantua_R7_15 v11](models/r7_v11/) includes the 15×15 freestyle evaluator deployed on Botzone on November 22, 2026. The Python example above runs the submitted NumPy evaluator without the native search engine. Coordinates are zero-based and the probabilities are ordered win, loss, draw for the side to move.
+
+**bz15-g16** uses a separate NumPy inference and timed MCTS Botzone adapter. Run `python tools/run_botzone.py --opening` after installing `requirements.txt`. The 19×19 Pygame application uses a separate legacy PyTorch checkpoint. Native UI runtimes and historical cloud jobs require additional build resources and configuration.
 
 This is a clean source/model snapshot, not the private development Git history. Credentials, SSH keys, private service configuration, chats, raw self-play datasets and machine caches are excluded. Model publication is distinct from hosting an inference service.
 
 ## Attribution and usage rights
 
-Original project code, documentation and model weights published in this repository are licensed under [MITNC-1.0](LICENSE). See [`NOTICE.md`](NOTICE.md). Third-party code retains its own licenses in `native/KataGomo` and `developer/licenses`.
+Original project code, documentation and model weights published in this repository are licensed under [MITNC-1.0](LICENSE). See [`NOTICE.md`](NOTICE.md). The [v11 NumPy module](models/r7_v11/head1_numpy.py) is distributed under [GPL-3.0-or-later](models/r7_v11/COPYING.txt). Other third-party components retain their own licenses in `native/KataGomo` and `developer/licenses`.
