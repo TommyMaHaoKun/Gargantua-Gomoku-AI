@@ -80,4 +80,4 @@ This is a clean source/model snapshot, not the private development Git history. 
 
 ## Attribution and usage rights
 
-Original project code, documentation and model weights published in this repository are licensed under [MIT-X-1.3](LICENSE). See [`NOTICE.md`](NOTICE.md). The [v11 NumPy module](models/r7_v11/head1_numpy.py) is distributed under [GPL-3.0-or-later](models/r7_v11/COPYING.txt). Other third-party components retain their own licenses in `native/KataGomo` and `developer/licenses`.
+Original project code, documentation and model weights published in this repository are licensed under [MIT-X-1.4](LICENSE). See [`NOTICE.md`](NOTICE.md). The [v11 NumPy module](models/r7_v11/head1_numpy.py) is distributed under [GPL-3.0-or-later](models/r7_v11/COPYING.txt). Other third-party components retain their own licenses in `native/KataGomo` and `developer/licenses`.
